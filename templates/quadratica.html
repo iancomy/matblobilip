@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Equação Quadrática</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Equação do 2º grau</h1>
+
+<form action="/quadratica" method="GET">
+    <input type="text" name="a" placeholder="A" value="{{ a }}">
+    <input type="text" name="b" placeholder="B" value="{{ b }}">
+    <input type="text" name="c" placeholder="C" value="{{ c }}">
+    <button type="submit">Calcular</button>
+</form>
+
+{% if erro %}
+<p class="erro">{{ erro }}</p>
+{% endif %}
+
+{% if info %}
+<p>{{ info }}</p>
+{% endif %}
+
+{% if roots %}
+<p>Raízes: x1 = {{ roots[0] }} | x2 = {{ roots[1] }}</p>
+{% endif %}
+
+{% if delta is not none %}
+<p>Delta: {{ delta }}</p>
+{% endif %}
+
+<h2>Gráfico da parábola</h2>
+<img src="{{ url_for('static', filename='graph.png') }}" style="width: 500px;">
+
+<br><br>
+<a href="/">Voltar à calculadora</a>
+
+</body>
+</html>

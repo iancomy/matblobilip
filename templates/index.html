@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Calculadora</h1>
+
+<form method="POST">
+    <input type="text" name="num1" placeholder="Número 1">
+    <input type="text" name="num2" placeholder="Número 2">
+    <input type="text" name="num3" placeholder="Número 3 (se precisar)">
+    
+    <select name="operacao">
+        <option value="+">Somar</option>
+        <option value="-">Subtrair</option>
+        <option value="*">Multiplicar</option>
+        <option value="/">Dividir</option>
+        <option value="sqrt">Raiz</option>
+        <option value="pow">Potência</option>
+        <option value="percent">Porcentagem</option>
+        <option value="neg">Negativo</option>
+        <option value="fact">Fatorial</option>
+        <option value="log">Logaritmo</option>
+        <option value="area_circ">Área do Círculo</option>
+        <option value="circunf">Circunferência</option>
+        <option value="area_quad">Área Quadrado</option>
+        <option value="area_ret">Área Retângulo</option>
+        <option value="area_tri">Área Triângulo</option>
+        <option value="dobro">Dobro</option>
+        <option value="triplo">Triplo</option>
+        <option value="media">Média</option>
+        <option value="quadratica">Equação Quadrática</option>
+    </select>
+
+    <button type="submit">Calcular</button>
+</form>
+
+{% if resultado %}
+<p class="res">Resultado: {{ resultado }}</p>
+{% endif %}
+
+{% if erro %}
+<p class="erro">{{ erro }}</p>
+{% endif %}
+
+</body>
+</html>

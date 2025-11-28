@@ -1,0 +1,26 @@
+body {
+    background: #222;
+    color: #fff;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+input, select, button {
+    margin: 5px;
+    padding: 8px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.res {
+    color: #0f0;
+    font-weight: bold;
+}
+
+.erro {
+    color: #f55;
+    font-weight: bold;
+}
